@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Mansouria Retreat — Giza Countryside Sanctuary (1926–2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta Style Tokens */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --featured-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --button-outline: #c4b29e;
+      --brass-edge: #d8c3b0;
+
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-hover: #9c3c1b;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--brass-edge), var(--data-3), var(--brass-edge));
+      --scrim-warm: rgb(38 27 21 / 0.06);
+
+      /* 2. Shared Foundation Tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Narrative Type Scale (Cormorant stepped slightly up for small x-height) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.35rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.25rem, 1.08rem + 0.6vw, 1.5rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+      --kicker-size: 0.6875rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    a { color: var(--primary); }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin-inline: auto;
+      padding-inline: var(--space-lg);
+    }
+
+    .page-grid * { min-width: 0; }
+
+    /* Header Masthead */
+    .site-header {
+      border-bottom: var(--warm-hairline);
+      background-color: var(--background);
+      padding-block: var(--space-md);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .brand-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.45rem;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+    .brand-name em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: var(--kicker-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: var(--space-md);
+      border-radius: var(--rounded-full);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .nav-link.is-cta {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      margin-inline-start: var(--space-xs);
+    }
+    .nav-link.is-cta:hover {
+      background-color: var(--primary-hover);
+      color: var(--on-primary);
+    }
+
+    /* Typography & Section Rhythm */
+    .section {
+      padding-block: var(--space-2xl);
+    }
+    .section-band {
+      background-color: var(--surface-container);
+      border-top: var(--warm-hairline);
+      border-bottom: var(--warm-hairline);
+    }
+    .section-soft {
+      background-color: var(--surface-container-low);
+      border-top: var(--warm-hairline);
+      border-bottom: var(--warm-hairline);
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--kicker-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .kicker-row .kicker { margin-bottom: 0; }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title i, .title em,
+    .section-title i, .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .prose {
+      max-width: 64ch;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose strong { color: var(--on-surface); }
+
+    /* Hero */
+    .hero {
+      padding-top: var(--space-2xl);
+      padding-bottom: var(--space-xl);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.2rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: var(--space-lg) 0 var(--space-lg) 0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .hero-aside-card {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .hero-aside-list {
+      list-style: none;
+      margin: var(--space-md) 0 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .hero-aside-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+      font-size: 0.9375rem;
+    }
+    .hero-aside-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .hero-aside-item span:first-child { color: var(--on-surface-variant); }
+    .hero-aside-item span:last-child {
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.65rem 1.4rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      border-color: var(--button-outline);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    /* Brass Diamond Ornamental Divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-xl);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--kicker-size);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Zellige Emerald Counterpoint Badge */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: var(--space-xs) 0.75rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--kicker-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--featured-border);
+      padding: var(--space-xs) 0.75rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--kicker-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Signature Riad Arch Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--kicker-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .arch-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-block: var(--space-xs);
+    }
+    .arch-card.is-featured .arch-figure {
+      color: var(--on-primary-container);
+    }
+    .arch-caption {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Hub-and-Spoke Interactive Estate Schematic */
+    .split-narrative {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .schematic-panel {
+      background-color: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 310px;
+    }
+    .hub-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .hub-node-bg {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 1.25;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .hub-node.is-active .hub-node-bg,
+    .hub-node:hover .hub-node-bg {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .hub-node.is-center .hub-node-bg {
+      fill: var(--primary);
+      stroke: var(--on-primary-container);
+      stroke-width: 1.5;
+    }
+    .hub-node.is-center.is-active .hub-node-bg {
+      fill: var(--on-primary-container);
+      stroke: var(--secondary);
+      stroke-width: 2.5;
+    }
+    .node-detail-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--primary);
+    }
+    .node-selector-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .chip-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Experiences Grid */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper { container-type: inline-size; }
+    .experience-card {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      height: 100%;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .experience-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .experience-card.is-hidden {
+      display: none;
+    }
+    .card-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .card-track {
+      font-family: var(--font-label);
+      font-size: var(--kicker-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .card-footer-note {
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Farm-to-Table Section */
+    .seating-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .seating-card {
+      background-color: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .menu-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-xl);
+      padding: var(--space-lg);
+      background-color: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+    }
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: var(--space-sm) 0 0 0;
+      padding: 0;
+    }
+    .pill-item {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) 0.85rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    /* Chalet & Tables */
+    .chalet-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .panel-card {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .room-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .room-detail {
+      background-color: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .data-table th,
+    .data-table td {
+      padding: 0.75rem 0.5rem;
+      text-align: left;
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+    }
+    .data-table th {
+      background-color: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--kicker-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .data-table tr:last-child td { border-bottom: 0; }
+    .num-cell { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+    /* Guest Voices */
+    .voices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .quote-card {
+      background-color: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-size: 1.3rem;
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .quote-text em {
+      color: var(--primary);
+      font-style: italic;
+    }
+    .quote-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+    }
+
+    /* Interactive Visit Planner */
+    .planner-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .form-panel {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .field-control {
+      min-height: 44px;
+      padding: 0.6rem 0.85rem;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+    select.field-control {
+      padding-right: 2.25rem;
+    }
+    .field-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .check-tile {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .check-tile:hover {
+      background-color: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .check-tile input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      margin: 0;
+      flex-shrink: 0;
+    }
+    .plan-output {
+      background-color: var(--primary-container);
+      border: 1px solid var(--featured-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .plan-summary-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .plan-summary-item {
+      background-color: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      font-size: 0.9375rem;
+    }
+    .plan-summary-item span:first-child {
+      font-family: var(--font-label);
+      font-size: var(--kicker-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .plan-summary-item strong {
+      color: var(--on-surface);
+      text-align: right;
+    }
+    .inline-status {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      min-height: 1.4em;
+    }
+
+    /* Location & Proximity Schematic */
+    .location-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: stretch;
+    }
+    .map-schematic-box {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .proximity-svg {
+      width: 100%;
+      height: auto;
+      min-height: 280px;
+      display: block;
+      background-color: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+    }
+    .contact-panel {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--warm-hairline);
+      background-color: var(--surface-container);
+      padding-block: var(--space-xl);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Gentle Reveal Animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container & Responsive Breakpoints */
+    @container (max-width: 340px) {
+      .card-footer-note { flex-direction: column; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split-narrative,
+      .chalet-grid,
+      .planner-grid,
+      .location-grid,
+      .menu-strip {
+        grid-template-columns: 1fr;
+      }
+      .arch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .seating-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding-inline: var(--space-md); }
+      .section { padding-block: var(--space-xl); }
+      .arch-grid,
+      .form-row-2,
+      .checkbox-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { width: 100%; }
+      .nav-link { padding-inline: var(--space-sm); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-mark">
+        <span class="brand-name">Mansouria <em>Retreat</em></span>
+        <span class="brand-sub">Barqash · Giza · Est. 1926</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary sections">
+        <a class="nav-link" href="#sanctuary">The Estate</a>
+        <a class="nav-link" href="#experiences">Experiences</a>
+        <a class="nav-link" href="#table">Farm-to-Table</a>
+        <a class="nav-link" href="#chalet">The Chalet</a>
+        <a class="nav-link" href="#location">Location</a>
+        <a class="nav-link is-cta" href="#planner">Plan a Visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="kicker">Giza Countryside Sanctuary · Centennial Year 1926–2026</span>
+            <h1 class="title">Sunlit Farms, Goat Yoga &amp; Quiet Stays at Mansouria <em>Retreat</em></h1>
+            <p class="hero-lede">
+              Set across a historic 150-feddan working estate in Barqash, Giza, Mansouria Retreat brings together farm-to-table rural dining, winter-sun goat yoga, creative workshops, and a private countryside chalet just 30 minutes from the Great Pyramids and the Grand Egyptian Museum.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#planner">Build Your Visit Plan</a>
+              <a class="btn btn-secondary" href="#chalet">Explore the Farmhouse Stay</a>
+            </div>
+          </div>
+
+          <aside class="hero-aside-card" aria-label="At-a-glance retreat essentials">
+            <div class="kicker-row">
+              <span class="kicker">Quick Essentials</span>
+              <span class="badge-emerald">4.9 Farmstay</span>
+            </div>
+            <h2 class="subhead">Organize, Meditate, Eat, Sleep</h2>
+            <ul class="hero-aside-list">
+              <li class="hero-aside-item">
+                <span>Location</span>
+                <span>Barqash, Giza (3660710)</span>
+              </li>
+              <li class="hero-aside-item">
+                <span>Sphinx Int&rsquo;l Airport</span>
+                <span>12 km (~30 min)</span>
+              </li>
+              <li class="hero-aside-item">
+                <span>Pyramids &amp; GEM</span>
+                <span>27 km (~30 min)</span>
+              </li>
+              <li class="hero-aside-item">
+                <span>Chalet Capacity</span>
+                <span>4–5 Guests (Entire Place)</span>
+              </li>
+              <li class="hero-aside-item">
+                <span>Pets</span>
+                <span>Welcome Free of Charge</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="ornament-rule" aria-hidden="true">◆ 1926 — 2026 · A Century in the Making ◆</div>
+
+        <div class="arch-grid">
+          <div class="arch-card reveal-item">
+            <span class="arch-label">Estate Footprint</span>
+            <div class="arch-figure">150</div>
+            <span class="arch-caption">Feddans (50-acre gated trails)</span>
+          </div>
+          <div class="arch-card is-featured reveal-item">
+            <span class="arch-label">Centennial Legacy</span>
+            <div class="arch-figure">1926</div>
+            <span class="arch-caption">Founded by Eng. Mahmoud Khalil</span>
+          </div>
+          <div class="arch-card reveal-item">
+            <span class="arch-label">Giza Pyramids</span>
+            <div class="arch-figure">27 km</div>
+            <span class="arch-caption">25 min from Sheikh Zayed City</span>
+          </div>
+          <div class="arch-card reveal-item">
+            <span class="arch-label">Guest Rating</span>
+            <div class="arch-figure">4.9</div>
+            <span class="arch-caption">Google Maps Farmstay</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Heritage & Hub-and-Spoke Architecture -->
+    <section id="sanctuary" class="section section-soft">
+      <div class="container">
+        <div class="split-narrative">
+          <div>
+            <span class="kicker">The 2026 Centennial Estate</span>
+            <h2 class="section-title">One Dining <em>Anchor</em>, Four Country Tracks</h2>
+            <p class="prose">
+              Born from Engineer Mahmoud Khalil&rsquo;s multi-generational farm established in 1926, Mansouria Retreat pairs living Egyptian agricultural heritage with unhurried hospitality. Its 150-feddan footprint runs as a closed-loop farm: hydroponic greenhouses and the estate&rsquo;s <em>Zareeba</em> (livestock barn) and composting cycle supply the kitchen directly while keeping food operations sustainable.
+            </p>
+            <p class="prose">
+              Rather than crowding guests into one space, the estate is organized as a <strong>hub-and-spoke sanctuary</strong>. At the center sits the farm-to-table restaurant; orbiting it across separate fields and courtyards are four distinct tracks—ensuring peaceful overnight stays never collide with lively weekend celebrations.
+            </p>
+            <div class="node-selector-row" role="group" aria-label="Inspect estate tracks">
+              <button type="button" class="chip-btn" data-hub="restaurant" aria-pressed="true" onclick="selectHubNode('restaurant')">Center: Restaurant</button>
+              <button type="button" class="chip-btn" data-hub="events" aria-pressed="false" onclick="selectHubNode('events')">Track 1: Events</button>
+              <button type="button" class="chip-btn" data-hub="wellness" aria-pressed="false" onclick="selectHubNode('wellness')">Track 2: Wellness</button>
+              <button type="button" class="chip-btn" data-hub="play" aria-pressed="false" onclick="selectHubNode('play')">Track 3: Recreation</button>
+              <button type="button" class="chip-btn" data-hub="stay" aria-pressed="false" onclick="selectHubNode('stay')">Track 4: Stay &amp; Pantry</button>
+            </div>
+          </div>
+
+          <div class="schematic-panel">
+            <div class="kicker-row">
+              <span class="kicker">Interactive Estate Map</span>
+              <span class="badge-emerald">Select Any Hub or Track</span>
+            </div>
+            <svg class="schematic-svg" viewBox="0 0 560 330" role="img" aria-label="Mansouria Retreat Hub-and-Spoke Ecosystem Diagram">
+              <!-- Connector spokes -->
+              <line x1="280" y1="165" x2="115" y2="68" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="5 4" />
+              <line x1="280" y1="165" x2="445" y2="68" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="5 4" />
+              <line x1="280" y1="165" x2="115" y2="262" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="5 4" />
+              <line x1="280" y1="165" x2="445" y2="262" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="5 4" />
+
+              <!-- Outer estate ring -->
+              <ellipse cx="280" cy="165" rx="230" ry="138" fill="none" stroke="var(--outline-variant)" stroke-width="1" />
+
+              <!-- Track 1: Events (Top Left) -->
+              <g id="svg-node-events" class="hub-node" onclick="selectHubNode('events')" tabindex="0" role="button" aria-label="Track 1: Pre-Booked Events" onkeydown="handleSvgKey(event, 'events')">
+                <rect class="hub-node-bg" x="25" y="28" width="180" height="72" rx="14" />
+                <text x="115" y="54" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="10" font-weight="700" letter-spacing="1.5">TRACK 1 · PRIOR BOOKING</text>
+                <text x="115" y="76" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="18" font-weight="600">Event Tents (Khiam)</text>
+              </g>
+
+              <!-- Track 2: Wellness (Top Right) -->
+              <g id="svg-node-wellness" class="hub-node" onclick="selectHubNode('wellness')" tabindex="0" role="button" aria-label="Track 2: Wellness and Workshops" onkeydown="handleSvgKey(event, 'wellness')">
+                <rect class="hub-node-bg" x="355" y="28" width="180" height="72" rx="14" />
+                <text x="445" y="54" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="10" font-weight="700" letter-spacing="1.5">TRACK 2 · PRIOR BOOKING</text>
+                <text x="445" y="76" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="18" font-weight="600">Goat Yoga &amp; Workshops</text>
+              </g>
+
+              <!-- Track 3: Play (Bottom Left) -->
+              <g id="svg-node-play" class="hub-node" onclick="selectHubNode('play')" tabindex="0" role="button" aria-label="Track 3: Spontaneous Recreation" onkeydown="handleSvgKey(event, 'play')">
+                <rect class="hub-node-bg" x="25" y="230" width="180" height="72" rx="14" />
+                <text x="115" y="256" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10" font-weight="700" letter-spacing="1.5">TRACK 3 · DAILY OPEN</text>
+                <text x="115" y="278" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="18" font-weight="600">Games, Pool &amp; Trails</text>
+              </g>
+
+              <!-- Track 4: Stay & Retail (Bottom Right) -->
+              <g id="svg-node-stay" class="hub-node" onclick="selectHubNode('stay')" tabindex="0" role="button" aria-label="Track 4: Countryside Stay and Retail" onkeydown="handleSvgKey(event, 'stay')">
+                <rect class="hub-node-bg" x="355" y="230" width="180" height="72" rx="14" />
+                <text x="445" y="256" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10" font-weight="700" letter-spacing="1.5">TRACK 4 · OVERNIGHT</text>
+                <text x="445" y="278" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="18" font-weight="600">Chalet &amp; Farm Pantry</text>
+              </g>
+
+              <!-- Center Anchor: Farm-to-Table Restaurant -->
+              <g id="svg-node-restaurant" class="hub-node is-center is-active" onclick="selectHubNode('restaurant')" tabindex="0" role="button" aria-label="Core Anchor: Farm-to-Table Restaurant" onkeydown="handleSvgKey(event, 'restaurant')">
+                <rect class="hub-node-bg" x="180" y="122" width="200" height="86" rx="22" />
+                <text x="280" y="150" text-anchor="middle" fill="var(--primary-container)" font-family="var(--font-label)" font-size="10" font-weight="700" letter-spacing="1.5">CORE ANCHOR</text>
+                <text x="280" y="174" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-headline)" font-size="20" font-weight="600">Farm-to-Table</text>
+                <text x="280" y="193" text-anchor="middle" fill="var(--primary-container)" font-family="var(--font-body)" font-size="11">Halls · Cabanas · Courtyards</text>
+              </g>
+            </svg>
+
+            <div class="node-detail-box" id="hub-detail-box" aria-live="polite">
+              <div class="card-meta-row">
+                <strong id="hub-detail-title">Core Anchor: Authentic Farm-to-Table Restaurant</strong>
+                <span class="badge-emerald" id="hub-detail-badge">Daily Dining</span>
+              </div>
+              <p id="hub-detail-desc" class="prose" style="margin-top: var(--space-xs); margin-bottom: 0;">
+                The heartbeat of daily estate life: serving freshly baked Fiteer Meshaltet, Bedouin BBQ, Mahshi, artisanal farm cheeses, and hydroponic greens across air-conditioned halls, private family cabanas, and sunlit open-air courtyards.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Experiences & Activities -->
+    <section id="experiences" class="section">
+      <div class="container">
+        <div class="kicker-row">
+          <span class="kicker">Activities, Workshops &amp; Gatherings</span>
+          <span class="badge-brass">Filter by Mood or Booking Type</span>
+        </div>
+        <h2 class="section-title">Morning Goat Yoga, Afternoon <em>Croquet</em>, Fires by Night</h2>
+        <p class="prose">
+          Whether you are arriving for a quiet morning beneath the trees or organizing a 100-guest celebration in the event tents, each activity follows a clear booking rhythm so the farm stays calm.
+        </p>
+
+        <div class="filter-bar" role="group" aria-label="Filter experiences">
+          <button type="button" class="chip-btn" data-filter="all" aria-pressed="true" onclick="filterExperiences('all', this)">All Experiences (8)</button>
+          <button type="button" class="chip-btn" data-filter="wellness" aria-pressed="false" onclick="filterExperiences('wellness', this)">Wellness &amp; Workshops</button>
+          <button type="button" class="chip-btn" data-filter="recreation" aria-pressed="false" onclick="filterExperiences('recreation', this)">Recreation &amp; Tours</button>
+          <button type="button" class="chip-btn" data-filter="events" aria-pressed="false" onclick="filterExperiences('events', this)">Private Events</button>
+          <button type="button" class="chip-btn" data-filter="retail" aria-pressed="false" onclick="filterExperiences('retail', this)">Farm Pantry</button>
+        </div>
+
+        <div class="card-grid" id="experience-grid">
+          <div class="card-wrapper" data-category="wellness">
+            <article class="experience-card">
+              <div>
+                <div class="card-meta-row">
+                  <span class="card-track">Wellness · Track 2</span>
+                  <span class="badge-brass">Prior Reservation</span>
+                </div>
+                <h3 class="subhead" style="margin-top: var(--space-sm);">Goat Yoga &amp; Flower Picking</h3>
+                <p class="prose" style="margin-bottom: 0;">
+                  Signature open-air yoga sessions surrounded by curious baby goats in winter sunshine and fresh countryside air, paired with seasonal flower picking across the estate fields.
+                </p>
+              </div>
+              <div class="card-footer-note">
+                <span>Outdoor lawn · Winter sun favorite</span>
+                <strong>Small groups &amp; off-peak</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="card-wrapper" data-category="wellness">
+            <article class="experience-card">
+              <div>
+                <div class="card-meta-row">
+                  <span class="card-track">Craft · Track 2</span>
+                  <span class="badge-brass">Prior Reservation</span>
+                </div>
+                <h3 class="subhead" style="margin-top: var(--space-sm);">Pottery, Ceramics &amp; Cooking Classes</h3>
+                <p class="prose" style="margin-bottom: 0;">
+                  Hands-on cultural workshops led on the grounds—shape clay on the wheel, learn local Egyptian rural cooking techniques, or join a guided mindfulness session under the trees.
+                </p>
+              </div>
+              <div class="card-footer-note">
+                <span>Cultural workshops</span>
+                <strong>Materials &amp; harvest provided</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="card-wrapper" data-category="recreation">
+            <article class="experience-card">
+              <div>
+                <div class="card-meta-row">
+                  <span class="card-track">Recreation · Track 3</span>
+                  <span class="badge-emerald">Open to Guests</span>
+                </div>
+                <h3 class="subhead" style="margin-top: var(--space-sm);">Pool, Croquet &amp; Ping Pong</h3>
+                <p class="prose" style="margin-bottom: 0;">
+                  Unwind around the year-round outdoor swimming pool, challenge family to lawn croquet or ping pong, or spend unhurried afternoons in the gaming lounge and children&rsquo;s playground.
+                </p>
+              </div>
+              <div class="card-footer-note">
+                <span>Family dwell-time zone</span>
+                <strong>All ages welcome</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="card-wrapper" data-category="recreation">
+            <article class="experience-card">
+              <div>
+                <div class="card-meta-row">
+                  <span class="card-track">Discovery · Track 3</span>
+                  <span class="badge-emerald">Guided / Self-Paced</span>
+                </div>
+                <h3 class="subhead" style="margin-top: var(--space-sm);">50-Acre Farm Hikes &amp; Camel Market Tours</h3>
+                <p class="prose" style="margin-bottom: 0;">
+                  Walk or cycle along private gated farmland trails among Arabian horses and orchards, or book English- and German-guided excursions to the nearby camel market, Pyramids, and Grand Egyptian Museum.
+                </p>
+              </div>
+              <div class="card-footer-note">
+                <span>English &amp; German guides</span>
+                <strong>Free hikes for chalet guests</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="card-wrapper" data-category="recreation">
+            <article class="experience-card">
+              <div>
+                <div class="card-meta-row">
+                  <span class="card-track">Evenings · Track 3</span>
+                  <span class="badge-emerald">Seasonal Night</span>
+                </div>
+                <h3 class="subhead" style="margin-top: var(--space-sm);">Bedouin Fires, Stargazing &amp; Themed Dinners</h3>
+                <p class="prose" style="margin-bottom: 0;">
+                  As desert dusk settles over Giza, gather beside Bedouin wood fires under clear rural skies for themed dinner nights, happy hours, and acoustic evening entertainment.
+                </p>
+              </div>
+              <div class="card-footer-note">
+                <span>Summer &amp; winter evenings</span>
+                <strong>Clear-sky viewing</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="card-wrapper" data-category="events">
+            <article class="experience-card">
+              <div>
+                <div class="card-meta-row">
+                  <span class="card-track">Celebrations · Track 1</span>
+                  <span class="badge-brass">Prior Reservation</span>
+                </div>
+                <h3 class="subhead" style="margin-top: var(--space-sm);">Weddings, Henna Nights &amp; Engagements</h3>
+                <p class="prose" style="margin-bottom: 0;">
+                  Dedicated event tents (<em>Khiam</em>) and magenta bougainvillea gardens set apart on the 150-feddan grounds with private parking and separate entrances so every celebration feels secluded.
+                </p>
+              </div>
+              <div class="card-footer-note">
+                <span>Spatially separated zone</span>
+                <strong>Full event resources</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="card-wrapper" data-category="events">
+            <article class="experience-card">
+              <div>
+                <div class="card-meta-row">
+                  <span class="card-track">Corporate · Track 1</span>
+                  <span class="badge-brass">Prior Reservation</span>
+                </div>
+                <h3 class="subhead" style="margin-top: var(--space-sm);">Executive Off-Sites &amp; Team Retreats</h3>
+                <p class="prose" style="margin-bottom: 0;">
+                  Twenty-five minutes from Sheikh Zayed City and Smart Village, teams trade boardrooms for group wellness games, outdoor strategy sessions, and generous farm-to-table feasts.
+                </p>
+              </div>
+              <div class="card-footer-note">
+                <span>B2B &amp; HR off-sites</span>
+                <strong>Wi-Fi &amp; AC halls</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="card-wrapper" data-category="retail">
+            <article class="experience-card">
+              <div>
+                <div class="card-meta-row">
+                  <span class="card-track">Pantry · Track 4</span>
+                  <span class="badge-emerald">Take Home</span>
+                </div>
+                <h3 class="subhead" style="margin-top: var(--space-sm);">Artisanal Farm Pantry &amp; Hydroponic Produce</h3>
+                <p class="prose" style="margin-bottom: 0;">
+                  Bring the harvest home with jars of wild honey, traditional aged <em>mish</em> cheese, and crisp export-grade hydroponic greens grown directly inside Mansouria&rsquo;s greenhouses.
+                </p>
+              </div>
+              <div class="card-footer-note">
+                <span>Farm-to-consumer retail</span>
+                <strong>Zero-waste closed loop</strong>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Farm-to-Table Restaurant -->
+    <section id="table" class="section section-band">
+      <div class="container">
+        <span class="kicker">The Culinary Anchor</span>
+        <h2 class="section-title">From Hydroponic Greenhouses &amp; <em>Zareeba</em> to Your Plate</h2>
+        <p class="prose">
+          The kitchen sits at the heart of Mansouria Retreat, turning daily harvests of dairy, cheeses, herbs, and field vegetables into unhurried Egyptian rural meals—available across three seating climates tailored to every season.
+        </p>
+
+        <div class="seating-grid">
+          <div class="seating-card reveal-item">
+            <span class="kicker">Year-Round Daytime</span>
+            <h3 class="subhead">Air-Conditioned Halls</h3>
+            <p class="prose" style="margin-bottom: 0;">
+              Cool interior dining halls engineered for warm Giza summer afternoons and corporate gatherings, pairing indoor comfort with views across the orchards.
+            </p>
+          </div>
+          <div class="seating-card reveal-item">
+            <span class="kicker">Family Privacy</span>
+            <h3 class="subhead">Private Cabanas</h3>
+            <p class="prose" style="margin-bottom: 0;">
+              Intimate shaded cabanas built for families and small groups seeking quiet conversation, generous multi-course spreads, and unhurried countryside privacy.
+            </p>
+          </div>
+          <div class="seating-card reveal-item">
+            <span class="kicker">Golden Hour &amp; Winter Sun</span>
+            <h3 class="subhead">Open-Air Courtyards</h3>
+            <p class="prose" style="margin-bottom: 0;">
+              Sunlit plaster terraces framed by bougainvillea and trees for morning pour-over coffee, winter lunches, and evening Bedouin grills under the stars.
+            </p>
+          </div>
+        </div>
+
+        <div class="menu-strip">
+          <div>
+            <span class="kicker">Signature Countryside Table</span>
+            <h3 class="subhead">Rural Classics &amp; Fresh Harvests</h3>
+            <p class="prose" style="margin-bottom: var(--space-sm);">
+              Guests consistently single out the farm&rsquo;s fresh dairy and handmade cheeses alongside slow-cooked country staples.
+            </p>
+            <ul class="pill-list">
+              <li class="pill-item">Fiteer Meshaltet</li>
+              <li class="pill-item">Bedouin BBQ</li>
+              <li class="pill-item">Traditional Mahshi</li>
+              <li class="pill-item">Artisanal Farm Cheeses &amp; Aged Mish</li>
+              <li class="pill-item">Hydroponic Garden Salads</li>
+              <li class="pill-item">Wild Honey</li>
+              <li class="pill-item">Pour-Over Morning Coffee</li>
+            </ul>
+          </div>
+          <div>
+            <span class="kicker">Morning &amp; Dietary Care</span>
+            <h3 class="subhead">Breakfast Options Included in Planning</h3>
+            <p class="prose" style="margin-bottom: var(--space-sm);">
+              Chalet and day guests can arrange morning service across seven dietary styles, including packed breakfast to go before early museum departures.
+            </p>
+            <ul class="pill-list">
+              <li class="pill-item">Halal</li>
+              <li class="pill-item">Vegetarian</li>
+              <li class="pill-item">Vegan</li>
+              <li class="pill-item">Gluten-Free</li>
+              <li class="pill-item">Continental</li>
+              <li class="pill-item">American</li>
+              <li class="pill-item">Breakfast to Go</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: The Chalet & Overnight Stay -->
+    <section id="chalet" class="section">
+      <div class="container">
+        <div class="kicker-row">
+          <span class="kicker">Overnight Sanctuary · Hosted by Ihab</span>
+          <span class="badge-emerald">Entire Private House &amp; Front Yard</span>
+        </div>
+        <h2 class="section-title">Sleep Surrounded by <em>Orchards</em>, Wake to Pour-Over Coffee</h2>
+        <p class="prose">
+          Overnight guests reserve the entire rustic farmhouse chalet privately, complete with its own spacious countryside-view front yard, garden terrace, pool access, and complimentary wandering across 50 gated acres of farmland.
+        </p>
+
+        <div class="chalet-grid">
+          <div class="panel-card">
+            <span class="kicker">Interactive Layout Explorer</span>
+            <h3 class="subhead">Sleeping Arrangements (4–5 Guests)</h3>
+            <div class="room-tabs" role="tablist" aria-label="Chalet room details">
+              <button type="button" class="chip-btn" role="tab" aria-selected="true" aria-pressed="true" onclick="selectRoom('bed1', this)">Bedroom 1</button>
+              <button type="button" class="chip-btn" role="tab" aria-selected="false" aria-pressed="false" onclick="selectRoom('bed2', this)">Bedroom 2</button>
+              <button type="button" class="chip-btn" role="tab" aria-selected="false" aria-pressed="false" onclick="selectRoom('living', this)">Living Room</button>
+              <button type="button" class="chip-btn" role="tab" aria-selected="false" aria-pressed="false" onclick="selectRoom('outdoors', this)">Kitchen &amp; Grounds</button>
+            </div>
+            <div class="room-detail" id="room-detail-panel" aria-live="polite">
+              <strong id="room-detail-title">Bedroom 1 — Primary Double Suite</strong>
+              <p id="room-detail-body" class="prose" style="margin-top: var(--space-xs); margin-bottom: 0;">
+                Furnished with 1 queen / large double bed, air conditioning, and serene views overlooking the garden and pool courtyard.
+              </p>
+            </div>
+
+            <span class="kicker">In-House Amenities</span>
+            <ul class="pill-list">
+              <li class="pill-item">Year-Round Outdoor Pool</li>
+              <li class="pill-item">Pour-Over Coffee Maker</li>
+              <li class="pill-item">Full Kitchen &amp; Dining Area</li>
+              <li class="pill-item">BBQ Facilities</li>
+              <li class="pill-item">Free Wi-Fi &amp; TV</li>
+              <li class="pill-item">Air Conditioning</li>
+              <li class="pill-item">Washing Machine</li>
+              <li class="pill-item">Free On-Site Parking</li>
+              <li class="pill-item">Airport Shuttle</li>
+              <li class="pill-item">Disabled Guest Facilities</li>
+            </ul>
+          </div>
+
+          <div class="panel-card">
+            <span class="kicker">House Rules &amp; Practicalities</span>
+            <h3 class="subhead">Before You Arrive</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Detail</th>
+                  <th scope="col">Policy &amp; Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Check-in</td>
+                  <td class="num-cell">12:00 – 18:00 · Self check-in with building staff (share arrival time in advance)</td>
+                </tr>
+                <tr>
+                  <td>Check-out</td>
+                  <td class="num-cell">12:00 – 18:00 (Flexible; Airbnb notes before 23:00)</td>
+                </tr>
+                <tr>
+                  <td>Maximum Guests</td>
+                  <td>4–5 guests for overnight chalet stays (all ages welcome)</td>
+                </tr>
+                <tr>
+                  <td>Pets</td>
+                  <td><strong style="color: var(--tertiary);">Allowed free of charge</strong> — furry friends welcome</td>
+                </tr>
+                <tr>
+                  <td>Children &amp; Cots</td>
+                  <td>Cot upon request (ages 0–3): US$50 per child, per night</td>
+                </tr>
+                <tr>
+                  <td>Smoking &amp; Safety</td>
+                  <td>No smoking indoors; exterior security cameras on property; CO &amp; smoke alarms not reported</td>
+                </tr>
+                <tr>
+                  <td>Host Profile</td>
+                  <td>Hosted by Ihab (hosting since 2024; Leeds University alumnus, UK)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Guest Voices -->
+    <section id="voices" class="section section-soft">
+      <div class="container">
+        <div class="kicker-row">
+          <span class="kicker">From Visitor Video Diaries</span>
+          <span class="badge-emerald">Translated from Arabic &amp; English Recordings</span>
+        </div>
+        <h2 class="section-title">What a Winter Afternoon <em>Feels</em> Like Here</h2>
+        <p class="prose">
+          Across guest reflections filmed on the grass and beside the tables, three themes repeat: the surprise of baby goats wandering through morning yoga, the winter warmth, and the home-made cheeses.
+        </p>
+
+        <div class="voices-grid">
+          <blockquote class="quote-card" style="margin: 0;">
+            <p class="quote-text">
+              &ldquo;First time I saw something on Instagram and it turned out just like it in real life. Everything was <em>super relaxing</em>—I felt like I wanted to live here and never leave. We napped beside the goats in the winter sun, the yoga was fun, and the food was delicious.&rdquo;
+            </p>
+            <footer class="quote-source">
+              <span>Goat Yoga &amp; Winter Sun Diary</span>
+              <span class="badge-emerald">Translated from Arabic</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote-card" style="margin: 0;">
+            <p class="quote-text">
+              &ldquo;The baby goat is my favorite—and the <em>flower picking</em> and the yoga. I love them. Thank you so much!&rdquo;
+            </p>
+            <footer class="quote-source">
+              <span>Morning Farm Visitor</span>
+              <span class="badge-brass">Original English</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote-card" style="margin: 0;">
+            <p class="quote-text">
+              &ldquo;Yoga was so relaxing in the middle of nature, fresh air, and sunshine with little goats watching around us. And the food was extraordinary—the <em>cheeses</em> were incredible.&rdquo;
+            </p>
+            <footer class="quote-source">
+              <span>Cheese &amp; Nature Diary</span>
+              <span class="badge-emerald">Translated from Arabic</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote-card" style="margin: 0;">
+            <p class="quote-text">
+              &ldquo;Truly a wonderful place—very relaxing, lovely people, and so many things to do. I spotted this place early on and I&rsquo;m never letting it go.&rdquo;
+            </p>
+            <footer class="quote-source">
+              <span>Sero, Menna &amp; Salma</span>
+              <span class="badge-emerald">Translated from Arabic</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Interactive Visit & Retreat Itinerary Builder -->
+    <section id="planner" class="section">
+      <div class="container">
+        <span class="kicker">Interactive Visit Planner</span>
+        <h2 class="section-title">Tailor Your <em>Mansouria</em> Day or Overnight Stay</h2>
+        <p class="prose">
+          Select how you want to spend your time—whether a Cairo weekend escape, an overnight stay near the Grand Egyptian Museum, or a private celebration—to see the matching estate zone, booking protocol, and arrival notes.
+        </p>
+
+        <div class="planner-grid">
+          <div class="form-panel">
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="plan-type">Visit Format</label>
+                <select id="plan-type" class="field-control" onchange="updateVisitPlan()">
+                  <option value="day">Weekend Day Escape (F&amp;B + Grounds)</option>
+                  <option value="stay">Overnight Chalet Stay (4–5 Guests)</option>
+                  <option value="wellness">Morning Goat Yoga &amp; Brunch</option>
+                  <option value="event">Private Celebration / Corporate Off-Site</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="plan-guests">Group Size (Guests)</label>
+                <input id="plan-guests" class="field-control" type="number" min="1" max="150" value="4" oninput="updateVisitPlan()">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="plan-season">Preferred Climate &amp; Seating</label>
+                <select id="plan-season" class="field-control" onchange="updateVisitPlan()">
+                  <option value="winter">Winter Sun · Open-Air Courtyard</option>
+                  <option value="summer">Warm Afternoon · Air-Conditioned Hall &amp; Pool</option>
+                  <option value="cabana">Private Family Cabana</option>
+                  <option value="evening">Desert Dusk · Bedouin Fires &amp; Stargazing</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="plan-diet">Dietary / Breakfast Style</label>
+                <select id="plan-diet" class="field-control" onchange="updateVisitPlan()">
+                  <option value="Traditional Egyptian &amp; Halal">Traditional Egyptian &amp; Halal</option>
+                  <option value="Vegetarian / Vegan">Vegetarian / Vegan</option>
+                  <option value="Gluten-Free">Gluten-Free</option>
+                  <option value="Continental / American">Continental / American</option>
+                  <option value="Breakfast to Go (Early GEM Tour)">Breakfast to Go (Early GEM Tour)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Experiences to Include</span>
+              <div class="checkbox-grid">
+                <label class="check-tile">
+                  <input type="checkbox" id="opt-yoga" checked onchange="updateVisitPlan()">
+                  <span>Goat Yoga &amp; Flower Picking</span>
+                </label>
+                <label class="check-tile">
+                  <input type="checkbox" id="opt-pottery" onchange="updateVisitPlan()">
+                  <span>Pottery &amp; Cultural Workshop</span>
+                </label>
+                <label class="check-tile">
+                  <input type="checkbox" id="opt-tour" onchange="updateVisitPlan()">
+                  <span>Guided Tour (EN / DE)</span>
+                </label>
+                <label class="check-tile">
+                  <input type="checkbox" id="opt-bbq" checked onchange="updateVisitPlan()">
+                  <span>Bedouin BBQ &amp; Farm Cheeses</span>
+                </label>
+                <label class="check-tile">
+                  <input type="checkbox" id="opt-pets" onchange="updateVisitPlan()">
+                  <span>Bringing a Pet (Free)</span>
+                </label>
+                <label class="check-tile">
+                  <input type="checkbox" id="opt-shuttle" onchange="updateVisitPlan()">
+                  <span>Sphinx Airport Shuttle</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="plan-output" aria-live="polite">
+            <div class="card-meta-row">
+              <span class="kicker" style="margin-bottom: 0; color: var(--on-primary-container);">Recommended Estate Plan</span>
+              <span class="badge-emerald" id="out-booking-badge">Prior Reservation</span>
+            </div>
+            <h3 class="subhead" id="out-headline" style="margin-bottom: 0;">Weekend Day Escape for 4 Guests</h3>
+
+            <ul class="plan-summary-list">
+              <li class="plan-summary-item">
+                <span>Primary Zone</span>
+                <strong id="out-zone">Open-Air Courtyard &amp; Wellness Lawn</strong>
+              </li>
+              <li class="plan-summary-item">
+                <span>Booking Rule</span>
+                <strong id="out-rule">Pre-book Goat Yoga slot; daily restaurant seating</strong>
+              </li>
+              <li class="plan-summary-item">
+                <span>Table &amp; Menu</span>
+                <strong id="out-menu">Traditional Egyptian &amp; Halal + Bedouin BBQ</strong>
+              </li>
+              <li class="plan-summary-item">
+                <span>Selected Add-ons</span>
+                <strong id="out-addons">Goat Yoga &amp; Flower Picking, Bedouin BBQ</strong>
+              </li>
+              <li class="plan-summary-item">
+                <span>Guest &amp; Pet Fit</span>
+                <strong id="out-fit">Standard party size · Pets welcome free</strong>
+              </li>
+            </ul>
+
+            <p id="out-advice" class="prose" style="margin: 0; color: var(--on-primary-container); font-size: 0.9375rem;">
+              Call +20 10 3233 1555 or message host Ihab to confirm your goat yoga session time in advance and reserve a sunlit courtyard table.
+            </p>
+
+            <div class="hero-actions" style="justify-content: space-between;">
+              <button type="button" class="btn btn-primary" onclick="copyPlanSummary()">Copy Visit Summary</button>
+              <span class="inline-status" id="copy-status"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Proximity & Direct Contact -->
+    <section id="location" class="section section-band">
+      <div class="container">
+        <span class="kicker">Location &amp; Regional Corridor</span>
+        <h2 class="section-title">Thirty Minutes from the <em>Pyramids</em>, Worlds Apart</h2>
+        <p class="prose">
+          Positioned along the Barqash–Al Manashi agricultural corridor in Giza Governorate, Mansouria Retreat connects directly to Sphinx International Airport, Sheikh Zayed City, and the Grand Egyptian Museum without long highway travel.
+        </p>
+
+        <div class="location-grid">
+          <div class="map-schematic-box">
+            <div class="kicker-row">
+              <span class="kicker" style="margin-bottom: 0;">Schematic Distance Map (Not to Scale)</span>
+              <span class="badge-emerald">Giza Corridor</span>
+            </div>
+            <svg class="proximity-svg" viewBox="0 0 540 300" role="img" aria-label="Schematic travel distances from Mansouria Retreat to Sphinx Airport, Giza Pyramids, Grand Egyptian Museum, and Sheikh Zayed City">
+              <!-- Subtle architectural grid lines -->
+              <line x1="0" y1="75" x2="540" y2="75" stroke="var(--outline-variant)" stroke-width="0.7" />
+              <line x1="0" y1="150" x2="540" y2="150" stroke="var(--outline-variant)" stroke-width="0.7" />
+              <line x1="0" y1="225" x2="540" y2="225" stroke="var(--outline-variant)" stroke-width="0.7" />
+              <line x1="135" y1="0" x2="135" y2="300" stroke="var(--outline-variant)" stroke-width="0.7" />
+              <line x1="270" y1="0" x2="270" y2="300" stroke="var(--outline-variant)" stroke-width="0.7" />
+              <line x1="405" y1="0" x2="405" y2="300" stroke="var(--outline-variant)" stroke-width="0.7" />
+
+              <!-- Distance routes from Mansouria Retreat (270, 145) -->
+              <line x1="270" y1="145" x2="105" y2="78" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4" />
+              <line x1="270" y1="145" x2="435" y2="85" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5 4" />
+              <line x1="270" y1="145" x2="120" y2="235" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 4" />
+              <line x1="270" y1="145" x2="435" y2="235" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 4" />
+
+              <!-- Center Marker: Mansouria Retreat -->
+              <circle cx="270" cy="145" r="46" fill="var(--primary-container)" stroke="var(--featured-border)" stroke-width="1.5" />
+              <circle cx="270" cy="145" r="10" fill="var(--primary)" />
+              <text x="270" y="124" text-anchor="middle" fill="var(--on-primary-container)" font-family="var(--font-headline)" font-size="16" font-weight="700">Mansouria Retreat</text>
+              <text x="270" y="174" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10" font-weight="700">BARQASH · 0.7 mi `EZBET LAMBO</text>
+
+              <!-- Sphinx Airport -->
+              <rect x="28" y="42" width="154" height="50" rx="10" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.25" />
+              <text x="105" y="64" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">Sphinx Int&rsquo;l Airport</text>
+              <text x="105" y="81" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10" font-weight="700">12 KM · ~30 MIN</text>
+
+              <!-- Sheikh Zayed City -->
+              <rect x="358" y="48" width="154" height="50" rx="10" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.25" />
+              <text x="435" y="70" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">Sheikh Zayed City</text>
+              <text x="435" y="87" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="10" font-weight="700">~25 MIN DRIVE</text>
+
+              <!-- Grand Egyptian Museum -->
+              <rect x="35" y="210" width="170" height="50" rx="10" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.25" />
+              <text x="120" y="232" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">Grand Egyptian Museum</text>
+              <text x="120" y="249" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10" font-weight="700">~30 MIN DRIVE</text>
+
+              <!-- Giza Pyramids & Sphinx -->
+              <rect x="350" y="210" width="166" height="50" rx="10" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.25" />
+              <text x="433" y="232" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">Giza Pyramids &amp; Sphinx</text>
+              <text x="433" y="249" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10" font-weight="700">27 KM · ~30 MIN</text>
+            </svg>
+            <p class="prose" style="margin: 0; font-size: 0.875rem;">
+              Schematic layout based on estate distances (12 km from Sphinx Airport, 27 km from Giza Pyramids, 0.7 mi from `Ezbet Lambo center).
+            </p>
+          </div>
+
+          <div class="contact-panel">
+            <div>
+              <span class="kicker">Bookings &amp; Estate Desk</span>
+              <h3 class="subhead">Reach Mansouria Retreat</h3>
+              <table class="data-table">
+                <tbody>
+                  <tr>
+                    <td>Address</td>
+                    <td>Barqash – Al Manashi, `Ezbet Lambo, Monsha&rsquo;et El Kanater, Giza Governorate 3660710, Egypt</td>
+                  </tr>
+                  <tr>
+                    <td>Map Code</td>
+                    <td class="num-cell">5256+WH Monsha&rsquo;et El Kanater, Egypt</td>
+                  </tr>
+                  <tr>
+                    <td>Telephone</td>
+                    <td class="num-cell">+20 10 3233 1555</td>
+                  </tr>
+                  <tr>
+                    <td>Booking Channels</td>
+                    <td>Airbnb (<em>Mansouria Ranch - Cairo - Egypt</em>, hosted by Ihab) &amp; Booking.com (<em>Mansouria Retreat</em>)</td>
+                  </tr>
+                  <tr>
+                    <td>Social &amp; Web</td>
+                    <td>TikTok &amp; Instagram: @mansouria.retreat / mansouria_retreat · Web domain: mansouriaretreat.southagrotrading.uk</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer-note">
+              <span>Pre-booked events &amp; workshops require advance confirmation</span>
+              <strong>Year-round sanctuary</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--on-surface);">Mansouria Retreat · 1926–2026 Centennial</strong>
+        <p style="margin: var(--space-xs) 0 0 0; max-width: 62ch;">
+          Sources: Mansouria Retreat Centennial Strategic Business Plan (1926–2026), Mansouria Retreat overview &amp; Google Maps listing, Airbnb (Mansouria Ranch - Cairo - Egypt), Booking.com (Mansouria Retreat, `Ezbet Lambo), TikTok (@mansouria.retreat), and guest video diaries.
+        </p>
+      </div>
+      <div>
+        <a class="nav-link" href="#sanctuary" style="padding-inline: 0;">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var HUB_DATA = {
+      restaurant: {
+        title: `Core Anchor: Authentic Farm-to-Table Restaurant`,
+        badge: `Daily Dining`,
+        desc: `The heartbeat of daily estate life: serving freshly baked Fiteer Meshaltet, Bedouin BBQ, Mahshi, artisanal farm cheeses, and hydroponic greens across air-conditioned halls, private family cabanas, and sunlit open-air courtyards.`
+      },
+      events: {
+        title: `Track 1: Pre-Booked Events & Khiam Tents`,
+        badge: `Prior Reservation Only`,
+        desc: `Dedicated event tents and bougainvillea lawns for weddings, henna nights, engagements, birthdays, and corporate off-sites—spatially separated with private entrances and parking to protect the tranquility of overnight guests.`
+      },
+      wellness: {
+        title: `Track 2: Goat Yoga, Flower Picking & Workshops`,
+        badge: `Prior Reservation Only`,
+        desc: `High-touch wellness and creative gatherings including baby goat yoga in winter sunshine, flower picking, pottery, ceramics, and farm-to-table cooking workshops.`
+      },
+      play: {
+        title: `Track 3: Spontaneous Recreation & Country Trails`,
+        badge: `Daily Open Access`,
+        desc: `Designed for relaxed family dwell time: year-round outdoor pool, croquet, ping pong, gaming lounges, children\u2019s playground, Bedouin night fires, and 50-acre gated farm hikes.`
+      },
+      stay: {
+        title: `Track 4: Countryside Chalet & Artisanal Retail`,
+        badge: `Overnight & Farm Pantry`,
+        desc: `Private entire-house stays for 4\u20135 guests hosted by Ihab, paired with take-home farm products including wild honey, aged mish, and export-grade hydroponic greens.`
+      }
+    };
+
+    var ROOM_DATA = {
+      bed1: {
+        title: `Bedroom 1 \u2014 Primary Double Suite`,
+        body: `Furnished with 1 queen / large double bed, air conditioning, and serene views overlooking the garden and pool courtyard.`
+      },
+      bed2: {
+        title: `Bedroom 2 \u2014 Twin Countryside Room`,
+        body: `Two single beds ideal for friends or children, opening toward the quiet shaded yard and farmland air.`
+      },
+      living: {
+        title: `Living Room \u2014 Flexible Lounge & Extra Sleeping`,
+        body: `Includes 2 single beds (or up to 3 sofa beds in the 3-bedroom house configuration), dining area, and TV for relaxed evenings indoors.`
+      },
+      outdoors: {
+        title: `Kitchen, Terrace & Private Front Yard`,
+        body: `Full kitchen with pour-over coffee maker, washing machine, BBQ facilities, private sitting front yard, outdoor pool access, and 50 acres of gated farm walking paths.`
+      }
+    };
+
+    function selectHubNode(key) {
+      var data = HUB_DATA[key];
+      if (!data) return;
+
+      var allNodes = document.querySelectorAll('.hub-node');
+      for (var i = 0; i < allNodes.length; i++) {
+        allNodes[i].classList.remove('is-active');
+      }
+      var targetNode = document.getElementById('svg-node-' + key);
+      if (targetNode) {
+        targetNode.classList.add('is-active');
+      }
+
+      var buttons = document.querySelectorAll('.node-selector-row .chip-btn');
+      for (var j = 0; j < buttons.length; j++) {
+        var isMatch = buttons[j].getAttribute('data-hub') === key;
+        buttons[j].setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      }
+
+      var titleEl = document.getElementById('hub-detail-title');
+      var badgeEl = document.getElementById('hub-detail-badge');
+      var descEl = document.getElementById('hub-detail-desc');
+      if (titleEl) titleEl.textContent = data.title;
+      if (badgeEl) badgeEl.textContent = data.badge;
+      if (descEl) descEl.textContent = data.desc;
+    }
+
+    function handleSvgKey(evt, key) {
+      if (evt.key === 'Enter' || evt.key === ' ') {
+        evt.preventDefault();
+        selectHubNode(key);
+      }
+    }
+
+    function filterExperiences(category, btnEl) {
+      var cards = document.querySelectorAll('#experience-grid .card-wrapper');
+      for (var i = 0; i < cards.length; i++) {
+        var cat = cards[i].getAttribute('data-category');
+        if (category === 'all' || cat === category) {
+          cards[i].classList.remove('is-hidden');
+        } else {
+          cards[i].classList.add('is-hidden');
+        }
+      }
+
+      var btns = document.querySelectorAll('.filter-bar .chip-btn');
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].setAttribute('aria-pressed', 'false');
+      }
+      if (btnEl) {
+        btnEl.setAttribute('aria-pressed', 'true');
+      }
+    }
+
+    function selectRoom(roomKey, btnEl) {
+      var room = ROOM_DATA[roomKey];
+      if (!room) return;
+
+      var tabs = document.querySelectorAll('.room-tabs .chip-btn');
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].setAttribute('aria-pressed', 'false');
+        tabs[i].setAttribute('aria-selected', 'false');
+      }
+      if (btnEl) {
+        btnEl.setAttribute('aria-pressed', 'true');
+        btnEl.setAttribute('aria-selected', 'true');
+      }
+
+      var titleEl = document.getElementById('room-detail-title');
+      var bodyEl = document.getElementById('room-detail-body');
+      if (titleEl) titleEl.textContent = room.title;
+      if (bodyEl) bodyEl.textContent = room.body;
+    }
+
+    function updateVisitPlan() {
+      var typeEl = document.getElementById('plan-type');
+      var guestsEl = document.getElementById('plan-guests');
+      var seasonEl = document.getElementById('plan-season');
+      var dietEl = document.getElementById('plan-diet');
+
+      if (!typeEl || !guestsEl || !seasonEl || !dietEl) return;
+
+      var type = typeEl.value;
+      var guests = parseInt(guestsEl.value, 10);
+      if (isNaN(guests) || guests < 1) guests = 1;
+      if (guests > 150) guests = 150;
+
+      var season = seasonEl.value;
+      var diet = dietEl.value;
+
+      var optYoga = document.getElementById('opt-yoga');
+      var optPottery = document.getElementById('opt-pottery');
+      var optTour = document.getElementById('opt-tour');
+      var optBbq = document.getElementById('opt-bbq');
+      var optPets = document.getElementById('opt-pets');
+      var optShuttle = document.getElementById('opt-shuttle');
+
+      var addons = [];
+      if (optYoga && optYoga.checked) addons.push(`Goat Yoga & Flower Picking`);
+      if (optPottery && optPottery.checked) addons.push(`Pottery & Cultural Workshop`);
+      if (optTour && optTour.checked) addons.push(`Guided Tour (EN/DE)`);
+      if (optBbq && optBbq.checked) addons.push(`Bedouin BBQ & Cheeses`);
+      if (optShuttle && optShuttle.checked) addons.push(`Sphinx Airport Shuttle`);
+
+      var seatingMap = {
+        winter: `Open-Air Courtyard (Winter Sun)`,
+        summer: `Air-Conditioned Hall & Poolside`,
+        cabana: `Private Family Cabana`,
+        evening: `Evening Fire Circle & Courtyard`
+      };
+
+      var formatLabelMap = {
+        day: `Weekend Day Escape`,
+        stay: `Overnight Chalet Stay`,
+        wellness: `Morning Goat Yoga & Brunch`,
+        event: `Private Event / Corporate Off-Site`
+      };
+
+      var badgeText = `Prior Reservation`;
+      var ruleText = `Prior reservation recommended via +20 10 3233 1555`;
+      var zoneText = seatingMap[season] || `Open-Air Courtyard`;
+      var adviceText = `Call +20 10 3233 1555 to confirm timing and reserve your table.`;
+      var fitText = guests + (guests === 1 ? ` guest` : ` guests`);
+
+      if (type === 'stay') {
+        zoneText = `Private Chalet + ` + seatingMap[season];
+        if (guests > 5) {
+          badgeText = `Split / Event Needed`;
+          ruleText = `Chalet sleeps max 4\u20135 guests; larger groups pair with Khiam event space`;
+          fitText += ` (exceeds 5-guest chalet cap)`;
+          adviceText = `Because the chalet hosts up to 5 overnight guests, a group of ` + guests + ` should reserve the day courtyard or Event Tents for gathering alongside the chalet.`;
+        } else {
+          badgeText = `Airbnb / Booking.com`;
+          ruleText = `Check-in 12:00\u201318:00; share arrival time with host Ihab`;
+          fitText += ` (fits 2\u20133 bedroom chalet)`;
+          adviceText = `Book the entire chalet on Airbnb (Mansouria Ranch) or Booking.com (Mansouria Retreat), and confirm any workshops before arrival.`;
+        }
+      } else if (type === 'event') {
+        badgeText = `Prior Reservation Only`;
+        zoneText = `Event Tents (Khiam) & Dedicated Grounds`;
+        ruleText = `Strict prior reservation; separate parking & entrance`;
+        adviceText = `Events operate strictly by prior reservation in a dedicated zone of the 150-feddan estate so private celebrations remain undisturbed.`;
+      } else if (type === 'wellness' || (optYoga && optYoga.checked) || (optPottery && optPottery.checked)) {
+        badgeText = `Pre-Book Workshops`;
+        zoneText = seatingMap[season] + ` + Wellness Lawn`;
+        ruleText = `Goat yoga & workshops run by prior reservation`;
+        adviceText = `Confirm your Goat Yoga or pottery session slot in advance, then linger over lunch and spontaneous lawn games afterward.`;
+      } else {
+        badgeText = `Table Booking Advised`;
+        ruleText = `Daily farm-to-table dining + open croquet, ping pong & pool`;
+        adviceText = `Arrive for a long countryside lunch in ` + seatingMap[season] + `, and take home wild honey or aged mish from the farm pantry.`;
+      }
+
+      if (optPets && optPets.checked) {
+        fitText += ` \u00b7 Pet friendly (no extra fee)`;
+      }
+
+      var headlineEl = document.getElementById('out-headline');
+      var badgeEl = document.getElementById('out-booking-badge');
+      var zoneEl = document.getElementById('out-zone');
+      var ruleEl = document.getElementById('out-rule');
+      var menuEl = document.getElementById('out-menu');
+      var addonsEl = document.getElementById('out-addons');
+      var fitEl = document.getElementById('out-fit');
+      var adviceEl = document.getElementById('out-advice');
+
+      if (headlineEl) headlineEl.textContent = formatLabelMap[type] + ` for ` + guests + (guests === 1 ? ` Guest` : ` Guests`);
+      if (badgeEl) badgeEl.textContent = badgeText;
+      if (zoneEl) zoneEl.textContent = zoneText;
+      if (ruleEl) ruleEl.textContent = ruleText;
+      if (menuEl) menuEl.textContent = diet;
+      if (addonsEl) addonsEl.textContent = addons.length ? addons.join(`, `) : `F&B Dining & Farm Grounds Only`;
+      if (fitEl) fitEl.textContent = fitText;
+      if (adviceEl) adviceEl.textContent = adviceText;
+    }
+
+    function copyPlanSummary() {
+      var headline = document.getElementById('out-headline');
+      var zone = document.getElementById('out-zone');
+      var rule = document.getElementById('out-rule');
+      var menu = document.getElementById('out-menu');
+      var addons = document.getElementById('out-addons');
+      var status = document.getElementById('copy-status');
+
+      var summaryText = [
+        `Mansouria Retreat Visit Plan`,
+        headline ? headline.textContent : ``,
+        `Zone: ` + (zone ? zone.textContent : ``),
+        `Booking: ` + (rule ? rule.textContent : ``),
+        `Menu/Breakfast: ` + (menu ? menu.textContent : ``),
+        `Activities: ` + (addons ? addons.textContent : ``),
+        `Contact: +20 10 3233 1555 | Barqash, Giza Governorate 3660710`
+      ].join(`\n`);
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summaryText).then(function () {
+          if (status) status.textContent = `Plan copied to clipboard.`;
+        }, function () {
+          if (status) status.textContent = `Ready to share when calling +20 10 3233 1555.`;
+        });
+      } else {
+        if (status) status.textContent = `Ready to share when calling +20 10 3233 1555.`;
+      }
+    }
+
+    function initReveals() {
+      var items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        for (var i = 0; i < items.length; i++) {
+          items[i].classList.add('is-visible');
+        }
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        for (var j = 0; j < entries.length; j++) {
+          if (entries[j].isIntersecting) {
+            entries[j].target.classList.add('is-visible');
+            observer.unobserve(entries[j].target);
+          }
+        }
+      }, { threshold: 0.1 });
+
+      for (var k = 0; k < items.length; k++) {
+        observer.observe(items[k]);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      initReveals();
+      updateVisitPlan();
+    });
+  </script>
+</body>
+</html>
